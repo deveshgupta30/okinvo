@@ -79,8 +79,8 @@ Pin exact versions in `package.json` + `pnpm-lock.yaml`; this table is the recor
 
 | Component | Image / version | Notes |
 |---|---|---|
-| Node.js | `node:24.21.0-alpine` | Active LTS "Krypton". Node 26.10 is Current; LTS from Oct 2026. Local dev machine has 22.21 - upgrade to 24 (`nvm`/`fnm`). |
-| pnpm | `10.34.5` | Installed in the image with `npm i -g pnpm@10.34.5` (Corepack is being removed from Node distributions; don't rely on it). |
+| Node.js | `node:24.24.0-alpine` | Active LTS "Krypton". Node 26.10 is Current; LTS from Oct 2026. Local dev machine has 22.21 - upgrade to 24 (`nvm`/`fnm`). |
+| pnpm | `10.34.10` | Installed in the image with `npm i -g pnpm@10.34.10` (Corepack is being removed from Node distributions; don't rely on it). |
 | PostgreSQL | `postgres:18.6-alpine` | 18 has native `uuidv7()`; 19 is beta. |
 | SeaweedFS (optional S3 driver) | `chrislusf/seaweedfs:4.48` | Released 2026-09-28. |
 | Caddy | `caddy:2.11.4-alpine` | Automatic TLS; replaces Nginx/Traefik in compose. |
@@ -1288,11 +1288,11 @@ BACKUP_RETENTION_DAYS=30
 
 ```dockerfile
 # syntax=docker/dockerfile:1.7
-ARG NODE_IMAGE=node:24.21.0-alpine
+ARG NODE_IMAGE=node:24.24.0-alpine
 
 FROM ${NODE_IMAGE} AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
-RUN npm i -g pnpm@10.34.5 && apk upgrade --no-cache && apk add --no-cache tini
+RUN npm i -g pnpm@10.34.10 && apk upgrade --no-cache && apk add --no-cache tini
 WORKDIR /app
 
 FROM base AS deps
@@ -1554,8 +1554,8 @@ Action versions verified 2026-10-01. Every job that needs a database uses `compo
 name: ci
 on: { push: { branches: [main] }, pull_request: {} }
 env:
-  PNPM_VERSION: 10.34.5
-  NODE_VERSION: 24.21.0
+  PNPM_VERSION: 10.34.10
+  NODE_VERSION: 24.24.0
   DATABASE_URL: postgresql://okinvo:okinvo@localhost:5432/okinvo_test
 jobs:
   test:
@@ -1645,7 +1645,7 @@ Two optional additions, both off until you want them:
 - **`release.yml`** on tag `v*`: same buildx steps using `docker/login-action@v4` with repository secrets `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN` (a Docker Hub *access token*, read/write scope on `okinvo` only).
 - **`act`** (`nektos/act`) to run `ci.yml` itself inside your local Docker: `act push -j test`. Useful when you don't want to wait for hosted runners.
 
-**Continuous images on GHCR (`ghcr.yml`).** Separately from the versioned releases, every merge to `main` and every manual run builds the `runner` and `migrate` targets for `linux/amd64` on a GitHub-hosted runner and pushes them with the repository's `GITHUB_TOKEN` (`packages: write`) to `ghcr.io/deveshgupta30/okinvo`, tagged `sha-<short commit>` and `latest`, plus the `package.json` version (currently `1.0.4`) the first time that version reaches `main`, when the workflow also creates the git tag `X.Y.Z` (no `v`) and a GitHub Release from that version's `docs/changelog.md` section; later merges never move a version tag (plus `-migrate` for the migration image, as on Docker Hub); a manual run can add one more tag. It runs no tests, so it costs one build per target: `ci.yml` remains the gate. After the push, Docker Scout (`docker/scout-action`) reports the image's fixable critical and high CVEs in the run summary without failing the run; it needs a Docker account, so it runs only once the repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` exist (the pair `release.yml` already uses) and is skipped with a notice until then. The packages are public (like the repository since 2026-10-19), so a host pulls them without logging in. `compose.example.yml` is `compose.yml` without the `build:` sections, with the image repository in `OKINVO_IMAGE` (default `ghcr.io/deveshgupta30/okinvo`).
+**Continuous images on GHCR (`ghcr.yml`).** Separately from the versioned releases, every merge to `main` and every manual run builds the `runner` and `migrate` targets for `linux/amd64` on a GitHub-hosted runner and pushes them with the repository's `GITHUB_TOKEN` (`packages: write`) to `ghcr.io/deveshgupta30/okinvo`, tagged `sha-<short commit>` and `latest`, plus the `package.json` version (currently `1.0.5`) the first time that version reaches `main`, when the workflow also creates the git tag `X.Y.Z` (no `v`) and a GitHub Release from that version's `docs/changelog.md` section; later merges never move a version tag (plus `-migrate` for the migration image, as on Docker Hub); a manual run can add one more tag. It runs no tests, so it costs one build per target: `ci.yml` remains the gate. After the push, Docker Scout (`docker/scout-action`) reports the image's fixable critical and high CVEs in the run summary without failing the run; it needs a Docker account, so it runs only once the repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` exist (the pair `release.yml` already uses) and is skipped with a notice until then. The packages are public (like the repository since 2026-10-19), so a host pulls them without logging in. `compose.example.yml` is `compose.yml` without the `build:` sections, with the image repository in `OKINVO_IMAGE` (default `ghcr.io/deveshgupta30/okinvo`).
 
 ### 18.3 Renovate (`renovate.json`)
 

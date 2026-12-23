@@ -7,6 +7,22 @@ Release (notes: the version's section below) the first time a `package.json` ver
 every milestone below it; the `v1.0`, `v1.1` and `M0` to `M5` headings are the feature milestones
 of `IMPLEMENTATION_PLAN_v2.md` §22, dated when their tests went green on the development branch.
 
+## 1.0.5 (2026-12-24)
+
+- Runtime: Node.js 24.24.0 in both images, CI and `.node-version` (the November and December
+  2026 security releases: 32 CVEs in HTTP/2, TLS session and certificate checks, proxy error
+  messages and the permission model), and pnpm 10.34.10 (cross-spawn command injection on
+  Windows, `userAgent` variable expansion from an untrusted workspace file, terminal escapes in
+  `pnpm licenses`). The pnpm tarball decompression advisory GHSA-8phr-vrxr-cgqc is fixed only in
+  pnpm 11; pnpm is a build tool here, reads tarballs only from the npm registry and is removed
+  from both images.
+- Security: Next.js 16.4.6, better-auth 1.7.31, the MCP SDK 1.32.3, Prisma 7.10.1,
+  `@hookform/resolvers` 5.9.2, and in development vite 8.3.8 and fast-xml-parser 5.12.1; pnpm
+  overrides move hono, `@hono/node-server`, effect, mysql2, semver (6 and 7), cross-spawn,
+  unzipper and minimatch (11.0.22, still behind `vendor/minimatch-callable` for the old-API
+  dependants) to their fixed releases. Dependabot, `pnpm audit`, grype and Trivy report nothing
+  open apart from the documented zod 3 exception.
+
 ## 1.0.4 (2026-11-02)
 
 - Security: every minimatch is 11.0.4 (GHSA-g3hv-75wg-m249, denial of service through glob part
