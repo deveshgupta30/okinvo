@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1.7
-ARG NODE_IMAGE=node:24.21.0-alpine
+ARG NODE_IMAGE=node:24.24.0-alpine
 
 FROM ${NODE_IMAGE} AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
 # `apk upgrade` picks up Alpine security fixes newer than the pinned node image (zlib, for one).
-RUN npm i -g pnpm@10.34.5 && apk upgrade --no-cache && apk add --no-cache tini
+RUN npm i -g pnpm@10.34.10 && apk upgrade --no-cache && apk add --no-cache tini
 WORKDIR /app
 
 FROM base AS deps
