@@ -7,6 +7,19 @@ Release (notes: the version's section below) the first time a `package.json` ver
 every milestone below it; the `v1.0`, `v1.1` and `M0` to `M5` headings are the feature milestones
 of `IMPLEMENTATION_PLAN_v2.md` §22, dated when their tests went green on the development branch.
 
+## 1.0.6 (2026-12-24)
+
+- Tooling: pnpm 11.29.1 in CI and the image build, which closes the pnpm tarball decompression
+  advisory GHSA-8phr-vrxr-cgqc accepted in 1.0.5. pnpm 11 no longer reads the `package.json`
+  `pnpm` field or non-auth `.npmrc` keys, so the overrides, the audit exception and the install
+  settings move to `pnpm-workspace.yaml` and `.npmrc` is gone. Install scripts are now an explicit
+  allow-list (`allowBuilds`): Prisma runs its scripts, while `@parcel/watcher`, `@swc/core`,
+  `esbuild` and `unrs-resolver` stay skipped as before. The dependency tree and lockfile are
+  unchanged.
+- Notices: `pnpm licenses list --prod` under pnpm 11 no longer includes development tools
+  (vitest, vite, Playwright, TypeScript and their dependencies), so `THIRD_PARTY_NOTICES.md` now
+  lists only packages that ship.
+
 ## 1.0.5 (2026-12-24)
 
 - Runtime: Node.js 24.24.0 in both images, CI and `.node-version` (the November and December

@@ -1,0 +1,42 @@
+# pnpm settings (pnpm 11 reads them only from here; .npmrc keeps registry and auth only).
+
+engineStrict: true
+saveExact: true
+autoInstallPeers: true
+
+# Install scripts: true runs it, false skips it (as pnpm 10 did for these: their prebuilt
+# binaries come from optional dependencies). An unlisted package with one fails the install.
+allowBuilds:
+  "@prisma/client": true
+  "@prisma/engines": true
+  "prisma": true
+  "@parcel/watcher": false
+  "@swc/core": false
+  "esbuild": false
+  "unrs-resolver": false
+
+auditConfig:
+  ignoreGhsas:
+    - GHSA-mrhx-c7xc-m3w5
+
+overrides:
+  "js-yaml@<4.3.2": "4.3.2"
+  "deepmerge-ts@<8.0.0": "8.0.2"
+  "mysql2@<3.27.0": "3.27.0"
+  "uuid@<11.1.1": "11.1.1"
+  "body-parser@<2.4.0": "2.4.0"
+  "fast-uri@<3.1.9": "3.1.9"
+  "ip-address@<10.7.4": "10.7.5"
+  "qs@>=6.7.0 <6.16.1": "6.17.1"
+  "minimatch@<11.0.22": "11.0.22"
+  "hono@<4.13.28": "4.13.28"
+  "@hono/node-server@<2.1.13": "2.1.13"
+  "effect@<3.22.6": "3.22.6"
+  "semver@>=6.0.0 <6.3.2": "6.3.2"
+  "semver@>=7.0.0 <7.8.6": "7.8.6"
+  "cross-spawn@>=7.0.0 <7.1.2": "7.1.2"
+  "unzipper@<0.12.5": "0.12.5"
+  "eslint-plugin-import>minimatch": "file:vendor/minimatch-callable"
+  "eslint-plugin-jsx-a11y>minimatch": "file:vendor/minimatch-callable"
+  "eslint-plugin-react>minimatch": "file:vendor/minimatch-callable"
+  "glob@7>minimatch": "file:vendor/minimatch-callable"
