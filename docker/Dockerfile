@@ -4,12 +4,12 @@ ARG NODE_IMAGE=node:24.24.0-alpine
 FROM ${NODE_IMAGE} AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
 # `apk upgrade` picks up Alpine security fixes newer than the pinned node image (zlib, for one).
-RUN npm i -g pnpm@10.34.10 && apk upgrade --no-cache && apk add --no-cache tini
+RUN npm i -g pnpm@11.29.1 && apk upgrade --no-cache && apk add --no-cache tini
 WORKDIR /app
 
 FROM base AS deps
-COPY package.json pnpm-lock.yaml .npmrc ./
-# pnpm.overrides installs this local package (minimatch 11 behind the old API), see its index.cjs.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# An override in pnpm-workspace.yaml installs this local package (minimatch 11 behind the old API), see its index.cjs.
 COPY vendor/minimatch-callable ./vendor/minimatch-callable
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 

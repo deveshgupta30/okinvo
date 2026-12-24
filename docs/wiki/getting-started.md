@@ -79,7 +79,7 @@ status moves from Issued to Paid on its own. See [Payments](payments.md).
 
 ## Trying it without installing
 
-For a development copy on your machine (Node 24, pnpm 10, Docker Desktop):
+For a development copy on your machine (Node 24, pnpm 11, Docker Desktop):
 
 ```bash
 pnpm install && cp .env.example .env && scripts/gen-secrets.sh >> .env
